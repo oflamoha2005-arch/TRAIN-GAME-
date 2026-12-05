@@ -1,4 +1,124 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Railway Puzzle Maker</title><link rel="stylesheet" href="style.css"></head><body class="locked"><div id="access-gate"><form id="access-form" class="access-card"><span class="eyebrow">RAILWAY PUZZLE MAKER</span><h1>Enter your password</h1><p>Unlock the puzzle book maker to start creating.</p><label for="access-password">Password</label><input id="access-password" type="password" autocomplete="current-password" required autofocus><button type="submit" class="primary wide">Open puzzle maker</button><p id="access-error" role="alert" aria-live="polite"></p></form></div><header><div><span class="eyebrow">RAILWAY PUZZLE MAKER</span><h1>Make a puzzle book your way.</h1><p>Choose your pages, create any number of railway puzzles, and print a ready-to-share book.</p></div><div class="export-actions"><button id="download-book" class="primary">Download book</button><button id="print" class="secondary-export">Print / Save as PDF</button></div></header><main><aside><section><h2>1. Your book</h2><label>Book title<input id="title" value="Railway Tracks"></label><label>Subtitle<input id="subtitle" value="A train track puzzle book"></label><label>Creator name<input id="author" value="Your Name"></label><p class="hint">Set each level to any number, or 0 to leave it out.</p><div class="level-counts"><label>Easy · 6 × 6<input id="count-6" type="number" min="0" max="1000" value="24"></label><label>Medium · 7 × 7<input id="count-7" type="number" min="0" max="1000" value="0"></label><label>Hard · 8 × 8<input id="count-8" type="number" min="0" max="1000" value="0"></label><label>Expert · 9 × 9<input id="count-9" type="number" min="0" max="1000" value="0"></label></div><p class="total-line">Total puzzles: <strong id="total-count">24</strong></p><label>Puzzles per page<select id="density"><option value="1">1 large puzzle</option><option value="2" selected>2 puzzles</option></select></label><label>Random seed<input id="seed" type="number" value="2026"></label></section><section><h2>2. Opening pages</h2><label>Template<select id="template"></select></label><div id="template-info" class="hint"></div><label class="check"><input id="welcome" type="checkbox" checked> Welcome page</label><label class="check"><input id="howto" type="checkbox" checked> Rules and worked example</label><label class="check"><input id="solutions" type="checkbox" checked> Answer pages</label><label>Solutions per page<select id="solution-density"><option value="4" selected>4 solutions</option><option value="5">5 solutions</option><option value="6">6 solutions</option></select></label></section><section><h2>3. Backgrounds</h2><p class="hint">Upload a full opening page to replace the template. The book background appears on the opening and every other page.</p><button id="winter-sample" type="button" class="sample-btn">Try black-and-white winter sample</button><div id="backgrounds"></div></section><button id="generate" class="primary wide">Generate puzzles</button><p id="status" role="status"></p></aside><div class="workspace"><div class="workspace-top"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-label">Opening page</h2></div><div class="arrows"><button id="prev" aria-label="Previous page">←</button><span id="page-indicator"></span><button id="next" aria-label="Next page">→</button></div></div><div id="preview" class="page"></div><p class="hint">Tip: Use your browser’s “Save as PDF” in the print dialog. Background graphics should be enabled.</p></div></main><div id="printbook"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Puzzle Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="access-gate">
+<form id="access-form" class="access-card">
+<span class="eyebrow">RAILWAY PUZZLE MAKER</span>
+<h1>Enter your password</h1>
+<p>Unlock the puzzle book maker to start creating.</p>
+<label for="access-password">Password</label>
+<input id="access-password" type="password" autocomplete="current-password" required autofocus>
+<button type="submit" class="primary wide">Open puzzle maker</button>
+<p id="access-error" role="alert" aria-live="polite">
+</p>
+</form>
+</div>
+<header>
+<div>
+<span class="eyebrow">RAILWAY PUZZLE MAKER</span>
+<h1>Make a puzzle book your way.</h1>
+<p>Choose your pages, create any number of railway puzzles, and print a ready-to-share book.</p>
+</div>
+<div class="export-actions">
+<button id="download-book" class="primary">Download book</button>
+<button id="print" class="secondary-export">Print / Save as PDF</button>
+</div>
+</header>
+<main>
+<aside>
+<section>
+<h2>1. Your book</h2>
+<label>Book title<input id="title" value="Railway Tracks">
+</label>
+<label>Subtitle<input id="subtitle" value="A train track puzzle book">
+</label>
+<label>Creator name<input id="author" value="Your Name">
+</label>
+<label>Book size · KDP trim<select id="trim-size"></select>
+</label>
+<div id="trim-info" class="hint trim-info"></div>
+<p class="hint">Set each level to any number, or 0 to leave it out.</p>
+<div class="level-counts">
+<label>Easy · 6 × 6<input id="count-6" type="number" min="0" max="1000" value="24">
+</label>
+<label>Medium · 7 × 7<input id="count-7" type="number" min="0" max="1000" value="0">
+</label>
+<label>Hard · 8 × 8<input id="count-8" type="number" min="0" max="1000" value="0">
+</label>
+<label>Expert · 9 × 9<input id="count-9" type="number" min="0" max="1000" value="0">
+</label>
+</div>
+<p class="total-line">Total puzzles: <strong id="total-count">24</strong>
+</p>
+<label>Puzzles per page<select id="density">
+<option value="1">1 large puzzle</option>
+<option value="2" selected>2 puzzles</option>
+</select>
+</label>
+<label>Random seed<input id="seed" type="number" value="2026">
+</label>
+</section>
+<section>
+<h2>2. Opening pages</h2>
+<label>Template<select id="template">
+</select>
+</label>
+<div id="template-info" class="hint">
+</div>
+<label class="check">
+<input id="welcome" type="checkbox" checked> Welcome page</label>
+<label class="check">
+<input id="howto" type="checkbox" checked> Rules and worked example</label>
+<label class="check">
+<input id="solutions" type="checkbox" checked> Answer pages</label>
+<label>Solutions per page<select id="solution-density">
+<option value="4" selected>4 solutions</option>
+<option value="5">5 solutions</option>
+<option value="6">6 solutions</option>
+</select>
+</label>
+</section>
+<section>
+<h2>3. Backgrounds</h2>
+<p class="hint">Upload a full opening page to replace the template. The book background appears on the opening and every other page.</p>
+<button id="winter-sample" type="button" class="sample-btn">Try black-and-white winter sample</button>
+<div id="backgrounds">
+</div>
+</section>
+<button id="generate" class="primary wide">Generate puzzles</button>
+<p id="status" role="status">
+</p>
+</aside>
+<div class="workspace">
+<div class="workspace-top">
+<div>
+<span class="eyebrow">LIVE PREVIEW</span>
+<h2 id="preview-label">Opening page</h2>
+</div>
+<div class="arrows">
+<button id="prev" aria-label="Previous page">←</button>
+<span id="page-indicator">
+</span>
+<button id="next" aria-label="Next page">→</button>
+</div>
+</div>
+<div id="preview" class="page">
+</div>
+<p class="hint">Tip: Use your browser’s “Save as PDF” in the print dialog. Background graphics should be enabled.</p>
+</div>
+</main>
+<div id="printbook">
+</div>
+<script src="app.js">
+</script>
+</body>
+</html>
 
 
 
