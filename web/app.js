@@ -54,6 +54,7 @@ function trimStyle(){return Object.entries(trimMetrics()).map(([name,value])=>`$
 function applyTrimSize(){
   let size=selectedTrim(),large=size.w>6.12||size.h>9,shape=size.w>size.h?'landscape':Math.abs(size.w-size.h)<.3?'square':'portrait';
   $('trim-info').textContent=`${large?'Large':'Regular'} KDP trim · ${shape} · print page ${size.w} × ${size.h} in · preview scales to fit the screen`;
+  $('print-hint').textContent=`For ${size.w} × ${size.h} in PDF: choose your browser's Save as PDF, not Microsoft Print to PDF. Check the PDF page size before sharing.`;
   $('preview').style.setProperty('--preview-width',`${size.w}in`);
   let style=$('trim-print-style')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'trim-print-style'}));
   style.textContent=`@media print{@page{size:${size.w}in ${size.h}in;margin:0}}`;
@@ -121,7 +122,7 @@ async function downloadBook(){
     const styles=await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(async link=>{const response=await fetch(link.href);if(!response.ok)throw new Error('The print layout could not be loaded.');return response.text()}));
     const css=styles.join('\n');
     const trim=selectedTrim(),trimVars=trimStyle();
-    const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc($('title').value||'Railway Puzzle Book')}</title><style>${css}\n:root{--book-background:${bookImage?`url("${bookImage}")`:'none'};${trimVars}}@page{size:${trim.w}in ${trim.h}in;margin:0}body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printbook{display:block}.sheet{width:${trim.w}in!important;height:${trim.h}in!important;aspect-ratio:auto;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto}header,main{display:none!important}.sheet-bg{z-index:0}.sheet-content{z-index:1}</style></head><body><div id="printbook">${bookMarkup}</div></body></html>`;
+    const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc($('title').value||'Railway Puzzle Book')}</title><style>${css}\n:root{--book-background:${bookImage?`url("${bookImage}")`:'none'};${trimVars}}@page{size:${trim.w}in ${trim.h}in;margin:0}body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printbook{display:block}.sheet{width:${trim.w}in!important;height:${trim.h}in!important;aspect-ratio:auto;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto}header,main{display:none!important}.sheet-bg{z-index:0}.sheet-content{z-index:1}@media print{#export-guide{display:none}}</style></head><body><div id="export-guide" style="padding:16px;font:16px Arial;background:#fff4ce;color:#342600">Print this book at <strong>${trim.w} × ${trim.h} inches</strong>. In Chrome choose <strong>Save as PDF</strong>, not Microsoft Print to PDF. Check the saved PDF page size before sharing.</div><div id="printbook">${bookMarkup}</div></body></html>`;
     const blob=new Blob([doc],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download=`${($('title').value||'railway-puzzle-book').trim().replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'railway-puzzle-book'}.html`;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -130,5 +131,5 @@ async function downloadBook(){
   finally{$('download-book').disabled=false}
 }
 $('download-book').onclick=downloadBook;
-$('print').onclick=async()=>{if(!ensureExportReady())return;await Promise.all([...$('printbook').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));window.print()};
+$('print').onclick=async()=>{if(!ensureExportReady())return;await Promise.all([...$('printbook').querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));let trim=selectedTrim();alert(`Save as PDF at ${trim.w} × ${trim.h} inches. Choose the browser's Save as PDF destination, not Microsoft Print to PDF; the latter may save A4 instead.`);window.print()};
 
