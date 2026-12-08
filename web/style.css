@@ -52,3 +52,13 @@
 .solutions-grid.density-4 .size-8{--cell:var(--screen-sol4-8)}
 .solutions-grid.density-4 .size-9{--cell:var(--screen-sol4-9)}
 @media print{.entry,.pair .entry,.solutions-page .entry{width:var(--print-entry)}.top-clues,.pair .top-clues,.solutions-page .top-clues{margin-left:var(--print-entry)}.row-clues,.pair .row-clues,.solutions-page .row-clues{width:var(--print-row)}.exit,.pair .exit,.solutions-page .exit{margin-left:calc(var(--print-entry) + var(--exit)*var(--cell))}}
+/* The board uses the same three columns for its clues, grid and exit marker. */
+.board-wrap{width:max-content;max-width:100%}
+.top-clues{width:calc(var(--n)*var(--cell))}
+.board-row{align-items:flex-start}
+.exit-row{padding-left:var(--screen-entry);height:1.45em;line-height:1.2}
+.exit,.pair .exit,.solutions-page .exit{margin-left:calc(var(--exit)*var(--cell));width:var(--cell);text-align:center;white-space:nowrap}
+.pair .pair-stack{justify-content:space-evenly}
+.pair-item,.solution-item{overflow:visible}
+.pair-item .board-wrap{margin:auto}
+@media print{.exit-row{padding-left:var(--print-entry)}.exit,.pair .exit,.solutions-page .exit{margin-left:calc(var(--exit)*var(--cell))!important}}
