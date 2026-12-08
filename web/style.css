@@ -39,3 +39,16 @@
   .solutions-grid .size-6{--cell:var(--print-sol-6)!important}.solutions-grid .size-7{--cell:var(--print-sol-7)!important}.solutions-grid .size-8{--cell:var(--print-sol-8)!important}.solutions-grid .size-9{--cell:var(--print-sol-9)!important}.solutions-grid.density-4 .size-6{--cell:var(--print-sol4-6)!important}.solutions-grid.density-4 .size-7{--cell:var(--print-sol4-7)!important}.solutions-grid.density-4 .size-8{--cell:var(--print-sol4-8)!important}.solutions-grid.density-4 .size-9{--cell:var(--print-sol4-9)!important}
   .trim-landscape .rules{font-size:10pt}.trim-landscape .opening h1{font-size:42pt}.trim-compact .sheet h1{font-size:32pt}.trim-compact .opening h1{font-size:42pt}
 }
+/* Match preview geometry to the selected physical page and keep labels in their own space. */
+.sheet{container-type:inline-size}
+.entry,.pair .entry,.solutions-page .entry{width:var(--screen-entry)}
+.top-clues,.pair .top-clues,.solutions-page .top-clues{margin-left:var(--screen-entry)}
+.row-clues,.pair .row-clues,.solutions-page .row-clues{width:var(--screen-row)}
+.exit,.pair .exit,.solutions-page .exit{margin-left:calc(var(--screen-entry) + var(--exit)*var(--cell));white-space:nowrap}
+.board-wrap{flex:none}
+.pair-item,.solution-item{overflow:hidden}
+.solutions-grid.density-4 .size-6{--cell:var(--screen-sol4-6)}
+.solutions-grid.density-4 .size-7{--cell:var(--screen-sol4-7)}
+.solutions-grid.density-4 .size-8{--cell:var(--screen-sol4-8)}
+.solutions-grid.density-4 .size-9{--cell:var(--screen-sol4-9)}
+@media print{.entry,.pair .entry,.solutions-page .entry{width:var(--print-entry)}.top-clues,.pair .top-clues,.solutions-page .top-clues{margin-left:var(--print-entry)}.row-clues,.pair .row-clues,.solutions-page .row-clues{width:var(--print-row)}.exit,.pair .exit,.solutions-page .exit{margin-left:calc(var(--print-entry) + var(--exit)*var(--cell))}}

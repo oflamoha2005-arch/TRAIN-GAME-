@@ -34,15 +34,18 @@ function selectedTrim(){return TRIM_SIZES.find(size=>size.key===$('trim-size').v
 function trimClass(){let size=selectedTrim(),shape=size.w>size.h?'landscape':Math.abs(size.w-size.h)<.3?'square':'portrait';return `trim-${shape}${size.w<6?' trim-compact':''}`}
 function trimMetrics(){
   let size=selectedTrim(),margin=Math.min(.65,Math.max(.36,size.w*.075)),entry=Math.min(.55,Math.max(.32,size.w*.065)),usableWidth=size.w-2*margin-entry-.22;
-  let cap={6:.68,7:.61,8:.55,9:.49},screenScale=Math.max(.52,Math.min(1.05,Math.min(size.w/8.5,size.h/11)));
-  let single=n=>Math.max(.24,Math.min(cap[n],usableWidth/n,(size.h-2.15)/n));
-  let pair=n=>Math.max(.18,Math.min(cap[n]*.82,usableWidth/n,(size.h-1.65)/(2*n)));
-  let solution=(n,rows)=>{let columnWidth=(size.w-2*margin-.35)/2-.4;return Math.max(.1,Math.min(cap[n]*.58,columnWidth/n,(size.h-1.2)/(rows*n)))};
+  let cap={6:.68,7:.61,8:.55,9:.49};
+  let single=n=>Math.min(cap[n],usableWidth/n,(size.h-2*margin-1.1)/n);
+  let pair=n=>Math.min(cap[n]*.82,usableWidth/n,(size.h-2*margin-1.55)/(2*n));
+  let solution=(n,rows)=>{let columnWidth=(size.w-2*margin-.35)/2-entry-.22;return Math.min(cap[n]*.58,columnWidth/n,(size.h-2*margin-1.15)/(rows*n))};
+  let screen=value=>`${(100*value/size.w).toFixed(4)}cqw`;
   let vars={
     '--trim-width':`${size.w}in`,'--trim-height':`${size.h}in`,'--trim-w':size.w,'--trim-h':size.h,'--print-margin':`${margin.toFixed(3)}in`,'--print-entry':`${entry.toFixed(3)}in`,'--print-row':'.22in',
-    '--screen-single-6':`${(60*screenScale).toFixed(1)}px`,'--screen-single-7':`${(54*screenScale).toFixed(1)}px`,'--screen-single-8':`${(48*screenScale).toFixed(1)}px`,'--screen-single-9':`${(43*screenScale).toFixed(1)}px`,
-    '--screen-pair-6':`${(46*screenScale).toFixed(1)}px`,'--screen-pair-7':`${(40*screenScale).toFixed(1)}px`,'--screen-pair-8':`${(36*screenScale).toFixed(1)}px`,'--screen-pair-9':`${(32*screenScale).toFixed(1)}px`,
-    '--screen-sol-6':`${(30*screenScale).toFixed(1)}px`,'--screen-sol-7':`${(26*screenScale).toFixed(1)}px`,'--screen-sol-8':`${(23*screenScale).toFixed(1)}px`,'--screen-sol-9':`${(20*screenScale).toFixed(1)}px`
+    '--screen-entry':screen(entry),'--screen-row':screen(.22),
+    '--screen-single-6':screen(single(6)),'--screen-single-7':screen(single(7)),'--screen-single-8':screen(single(8)),'--screen-single-9':screen(single(9)),
+    '--screen-pair-6':screen(pair(6)),'--screen-pair-7':screen(pair(7)),'--screen-pair-8':screen(pair(8)),'--screen-pair-9':screen(pair(9)),
+    '--screen-sol-6':screen(solution(6,3)),'--screen-sol-7':screen(solution(7,3)),'--screen-sol-8':screen(solution(8,3)),'--screen-sol-9':screen(solution(9,3)),
+    '--screen-sol4-6':screen(solution(6,2)),'--screen-sol4-7':screen(solution(7,2)),'--screen-sol4-8':screen(solution(8,2)),'--screen-sol4-9':screen(solution(9,2))
   };
   for(let n of [6,7,8,9]){vars[`--print-single-${n}`]=`${single(n).toFixed(3)}in`;vars[`--print-pair-${n}`]=`${pair(n).toFixed(3)}in`;vars[`--print-sol-${n}`]=`${solution(n,3).toFixed(3)}in`;vars[`--print-sol4-${n}`]=`${solution(n,2).toFixed(3)}in`}
   return vars;
