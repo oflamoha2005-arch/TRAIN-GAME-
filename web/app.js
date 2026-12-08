@@ -53,7 +53,8 @@ function trimMetrics(){
 function trimStyle(){return Object.entries(trimMetrics()).map(([name,value])=>`${name}:${value}`).join(';')}
 function applyTrimSize(){
   let size=selectedTrim(),large=size.w>6.12||size.h>9,shape=size.w>size.h?'landscape':Math.abs(size.w-size.h)<.3?'square':'portrait';
-  $('trim-info').textContent=`${large?'Large':'Regular'} KDP trim · ${shape} · preview and PDF use ${size.w} × ${size.h} in`;
+  $('trim-info').textContent=`${large?'Large':'Regular'} KDP trim · ${shape} · print page ${size.w} × ${size.h} in · preview scales to fit the screen`;
+  $('preview').style.setProperty('--preview-width',`${size.w}in`);
   let style=$('trim-print-style')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'trim-print-style'}));
   style.textContent=`@media print{@page{size:${size.w}in ${size.h}in;margin:0}}`;
   buildPages();
